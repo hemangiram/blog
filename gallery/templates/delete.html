@@ -1,0 +1,22 @@
+<h2>Delete Blog Post</h2>
+<p>Are you sure you want to delete "{{ product.name }}"?</p>
+<form method="post" action="{% url 'delete_product' product.pk %}" class="form-inline">
+    {% if product.image %}
+        <div class="form-group mb-2">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-width:150px; max-height: 150px;">
+        </div>
+    {% endif %}
+    <div class="form-group mb-2">
+        <label for="product_name" class="sr-only">Product Name</label>
+        <input type="text" class="form-control" id="product_name" value="{{product.name }}" readonly>
+    </div>
+    <div class="form-group mx-sm-3 mb-2">
+        <label for="product_description" class="sr-only">Product Description</label>
+        <input type="text" class="form-control" id="product_description" value="{{product.description }}" readonly>
+    </div>
+        {% csrf_token %}
+
+    <a href="{% url 'delete_product' product.pk %}" class="btn btn-secondary">Cancel</a>
+    <input type="hidden" name="product_id" value="{{ product.id }}">
+    <button type="submit" class="btn btn-danger">Delete</button>
+</form>
